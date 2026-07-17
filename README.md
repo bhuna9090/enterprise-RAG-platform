@@ -1,85 +1,60 @@
-RAG Learning (.NET 8)
+# Enterprise RAG Learning
 
-Overview
+A production-inspired Retrieval-Augmented Generation (RAG) platform built using ASP.NET Core 8 and modern AI architecture patterns.
 
-This project is a step-by-step implementation of a Retrieval-Augmented Generation (RAG) application using ASP.NET Core 8. The goal is to understand the complete RAG architecture by implementing every stage incrementally instead of relying on existing frameworks.
+This project is being built incrementally to understand how enterprise-grade RAG systems are designed, implemented, and deployed without relying on high-level frameworks. Every layer is implemented from scratch to understand the architecture, design patterns, and engineering decisions behind production AI systems.
 
-The project currently implements the complete Document Ingestion Pipeline with real embeddings generated using Ollama and the nomic-embed-text embedding model.
+---
 
-⸻
+# Current Status
 
-Current Architecture
+## ✅ Phase 1 – Document Ingestion Complete
 
-RAGLearning.API
+Implemented:
+
+- Document Upload API
+- Document Type Classification
+- Extraction Strategy Selection
+- Native Extraction Engine
+- Unified Document Model
+- Paragraph-aware Chunking
+- Ollama Embedding Generation
+- In-memory Vector Store
+- End-to-End Document Ingestion Pipeline
+
+---
+
+# Architecture
+
+```
+RAG App
 │
-├── Controllers
-│     └── DocumentController.cs
+├── src
+│   └── RAGLearning.API
+│       ├── Controllers
+│       ├── Processing
+│       ├── Extraction
+│       ├── DocumentParsers
+│       ├── Chunking
+│       ├── Embedding
+│       ├── VectorStore
+│       ├── Pipelines
+│       ├── Models
+│       │     ├── Documents
+│       │     ├── Chunking
+│       │     └── Embedding
+│       └── Configuration
 │
-├── Models
-│     ├── DocumentType.cs
-│     ├── UnifiedDocumentModel.cs
-│     ├── Chunk.cs
-│     ├── ChunkMetadata.cs
-│     ├── ChunkingContext.cs
-│     ├── ChunkingStrategy.cs
-│     ├── DocumentIngestionResult.cs
-│     ├── EmbeddingInfo.cs
-│     └── EmbeddingVector.cs
+├── docs
 │
-├── DocumentParsers
-│     ├── IDocumentParser.cs
-│     ├── TextDocumentParser.cs
-│     ├── WordDocumentParser.cs
-│     └── PdfDocumentParser.cs
-│
-├── Extraction
-│     ├── IExtractionEngine.cs
-│     ├── LocalExtractionEngine.cs
-│     └── AzureDocumentIntelligenceExtractionEngine.cs
-│
-├── Chunking
-│     ├── IChunker.cs
-│     └── TextChunker.cs
-│
-├── Embeddings
-│     ├── IEmbeddingService.cs
-│     ├── OllamaEmbeddingService.cs
-│     └── Models
-│           ├── OllamaEmbeddingRequest.cs
-│           └── OllamaEmbeddingResponse.cs
-│
-├── Pipelines
-│     └── DocumentIngestionPipeline.cs
-│
-├── Services
-│     ├── DocumentClassifier.cs
-│     ├── ExtractionStrategySelector.cs
-│     └── ChunkingStrategySelector.cs
-│
-├── VectorStore
-│     ├── IVectorStore.cs
-│     └── InMemoryVectorStore.cs
-│
-└── Program.cs
+└── samples
+```
 
-⸻
+---
 
-Current Features
+# Document Ingestion Pipeline
 
-* Upload text documents
-* Document type classification
-* Text extraction
-* Paragraph-aware chunking
-* Real embedding generation using Ollama
-* In-memory vector storage
-* Dependency Injection throughout the application
-* Strategy Pattern for extraction and chunking
-* Pipeline Pattern for document ingestion
-
-⸻
-
-Document Ingestion Pipeline
-
+```
 Upload File
       │
       ▼
@@ -95,41 +70,65 @@ Document Type Classification
 Extraction Strategy Selection
       │
       ▼
-Text Extraction
+Native Extraction Engine
       │
       ▼
-Chunking
+Unified Document Model
+      │
+      ▼
+Chunking Strategy
+      │
+      ▼
+Text Chunker
       │
       ▼
 Embedding Generation (Ollama)
       │
       ▼
-InMemory Vector Store
+In-memory Vector Store
+```
 
-⸻
+---
 
-Technologies
+# Current Features
 
-* .NET 8
-* ASP.NET Core Web API
-* C#
-* Dependency Injection
-* Ollama
-* nomic-embed-text Embedding Model
+- Upload text documents
+- Document type classification
+- Native extraction engine
+- Unified document model
+- Paragraph-aware chunking
+- Real embedding generation using Ollama
+- In-memory vector storage
+- Strategy-based architecture
+- Pipeline-based ingestion workflow
+- Dependency Injection throughout the application
 
-⸻
+---
 
-Implemented Design Patterns
+# Technology Stack
 
-* Strategy Pattern
-* Pipeline Pattern
-* Interface-based Dependency Injection
-* Repository-style Vector Store Abstraction
+- ASP.NET Core 8
+- C#
+- .NET 8
+- Ollama
+- nomic-embed-text
+- Azure OpenAI (planned)
+- Dependency Injection
 
-⸻
+---
 
-Sample API Response
+# Design Patterns
 
+- Strategy Pattern
+- Pipeline Pattern
+- Interface-based Dependency Injection
+- Repository-style Vector Store Abstraction
+
+---
+
+# Sample Response
+
+```json
 {
   "document": {
     "id": "...",
@@ -157,64 +156,80 @@ Sample API Response
     }
   ]
 }
+```
 
-⸻
+---
 
-Current Status
+# Roadmap
 
-Completed
+## ✅ Completed
 
-* Project setup
-* Document upload API
-* Document parsing architecture
-* Extraction pipeline
-* Paragraph-aware chunking
-* Real embedding generation using Ollama
-* In-memory vector storage
-* End-to-end ingestion pipeline
+- Project setup
+- Document upload API
+- Document parsing architecture
+- Extraction pipeline
+- Paragraph-aware chunking
+- Real embedding generation using Ollama
+- In-memory vector store
+- End-to-end ingestion pipeline
 
-Planned
+## 🚧 Next Phases
 
-* Cosine similarity search
-* Query pipeline
-* Prompt builder
-* LLM integration
-* Complete RAG chat experience
-* Persistent vector database (Azure AI Search / Cosmos DB Vector Search)
+- Cosine Similarity Search
+- Query Pipeline
+- Top-K Retrieval
+- Prompt Builder
+- LLM Integration
+- Complete RAG Chat Experience
+- Azure AI Search Integration
+- Azure Document Intelligence
+- Cosmos DB Vector Search
+- Production Observability
+- Multi-Agent Architecture
 
-⸻
+---
 
-Local Setup
+# Local Setup
 
-Prerequisites
+## Prerequisites
 
-* .NET 8 SDK
-* Ollama installed
+- .NET 8 SDK
+- Ollama
 
-Pull the embedding model:
+Install the embedding model:
 
+```bash
 ollama pull nomic-embed-text
+```
 
-Verify:
+Verify installation:
 
+```bash
 ollama list
+```
 
-Start the Ollama service if it is not already running:
+Start Ollama:
 
+```bash
 ollama serve
+```
 
 Run the application:
 
+```bash
 dotnet run
+```
 
 Open Swagger:
 
+```
 https://localhost:<port>/swagger
+```
 
-Upload a .txt document using the DocumentController endpoint.
+Upload a `.txt` document using the `DocumentController` endpoint.
 
-⸻
+---
 
-Learning Goal
+# Learning Goal
 
-This project is intended to build a production-style understanding of Retrieval-Augmented Generation (RAG) by implementing each layer individually rather than relying on high-level frameworks. Each stage is validated before moving to the next, making the architecture easier to understand, extend, and evolve.
+The purpose of this repository is to build a production-style understanding of Retrieval-Augmented Generation by implementing every layer individually rather than relying on high-level frameworks. The project evolves incrementally, with each stage validated before moving to the next, making the architecture easier to understand, extend, and evolve.
